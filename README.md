@@ -28,7 +28,7 @@ for refactoring, and for performance improvements.
 - `table4_level8_kernel_check.sage`
   Verifies, for the relevant level-8 Rouse--Zureick-Brown families from Table 4
   of Gonzalez-Jimenez--Lozano-Robledo, whether
-  $\ker(\operatorname{im}(\rho_{E,8}) \to \mathrm{GL}_2(\mathbb{Z}/4\mathbb{Z}))$
+  $\ker(\mathrm{im}(\rho_{E,8}) \to \mathrm{GL}_2(\mathbb{Z}/4\mathbb{Z}))$
   is contained in $\mathrm{SL}_2(\mathbb{Z}/8\mathbb{Z})$.
 
 - `x27h_factorisation.sage`
