@@ -4,7 +4,7 @@ This folder contains the computational scripts used in the project on adelic
 images of Galois representations attached to elliptic curves and the constant
 $C_{E,j}$ that arises in the study of their invariant factors.
 
-Paper: `[arXiv link to be added]`
+Paper: [arXiv:2604.21601](https://arxiv.org/abs/2604.21601)
 
 Authors: Alexander Milner and Jack Shotton 
 
@@ -46,11 +46,43 @@ intended to be committed to a public repository.
 
 In particular:
 
-- `process_curvedata.py` expects one or more LMFDB elliptic-curve CSV exports (see the file for       
-  fields it expects to be present).
+- `process_curvedata.py` expects one or more LMFDB elliptic-curve CSV exports (see
+  below).
 - `table4_level8_kernel_check.sage` expects the Rouse--Zureick-Brown
   `gl2finedata` file, obtainable from:
   `https://users.wfu.edu/rouseja/2adic/gl2finedata.gz`
+
+### Downloading the elliptic curve data
+
+The CSV files are downloaded by hand from the beta version of the LMFDB:
+
+1. Go to <https://beta.lmfdb.org/EllipticCurve/Q/> and search for elliptic curves with
+   "Complex multiplication" set to "no potential CM" and "Adelic index" set to `3-`
+   (that is, at least 3; the non-CM curves of adelic index 2 are the Serre curves,
+   which do not need to be checked).
+2. Choose the columns to display. The script requires exactly the following columns,
+   in this order (which is the order in which the LMFDB displays them):
+
+   | LMFDB column | Name in CSV file |
+   | --- | --- |
+   | Label | `lmfdb_label` |
+   | Conductor | `conductor` |
+   | Discriminant | `disc` |
+   | Nonmax $\ell$ | `nonmax_primes` |
+   | $\ell$-adic images | `elladic_images` |
+   | mod-$\ell$ images | `modell_images` |
+   | Adelic level | `adelic_level` |
+   | Adelic index | `adelic_index` |
+   | Adelic genus | `adelic_genus` |
+   | Weierstrass coefficients | `ainvs` |
+   | mod-$m$ images | `modm_images` |
+
+   The other columns, including those displayed by default, must be deselected.
+3. Download all the results as CSV.
+
+The search can be split into several files, for example by restricting the range of
+conductors, as `process_curvedata.py` accepts more than one CSV file. The data used in
+the paper were downloaded on 17 April 2026, and contain 1,593,332 curves.
 
 ## Typical Usage
 
