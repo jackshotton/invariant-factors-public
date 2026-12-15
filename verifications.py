@@ -10,10 +10,14 @@ line, as written by process_curvedata.py.
 The claims checked are:
 1. If C_E,j = 0, then there is some coincidence prime.
 2. If C_E,j = 0, then every coincidence prime is 2 or 3.
+
+The script also counts the curves with a coincidence, and the primitive
+coincidences.
 """
 
 import argparse
 import ast
+from collections import Counter
 from pathlib import Path
 
 
@@ -52,6 +56,9 @@ def main():
     total_curves = 0
     no_coincidence_counterexamples = []
     bad_prime_counterexamples = []
+    curves_by_prime = Counter()  # p -> number of curves with a p-coincidence
+    primitive_by_prime = Counter()  # p -> number of primitive p-coincidences
+    curves_by_number = Counter()  # n -> number of curves with n primitive coincidences
 
     with input_path.open(encoding="utf-8") as handle:
         for line in handle:
@@ -64,6 +71,11 @@ def main():
 
             if total_curves % 1000 == 0:
                 print("Read {} curves".format(total_curves))
+
+            primes = [p for _, p in curve["j_coincidences"]]
+            curves_by_number[len(primes)] += 1
+            primitive_by_prime.update(primes)
+            curves_by_prime.update(set(primes))
 
             zero_js, coincidences = analyze_curve(curve)
             if not zero_js:
@@ -95,6 +107,18 @@ def main():
             print(item)
     else:
         print("Claim 2 verified on this processed dataset: every coincidence prime is 2 or 3.")
+    print()
+
+    print("Curves with a coincidence: {}".format(total_curves - curves_by_number[0]))
+    for p in sorted(curves_by_prime):
+        print("Curves with a {}-coincidence: {}".format(p, curves_by_prime[p]))
+    print("Curves with multiple primitive coincidences: {}".format(
+        sum(count for n, count in curves_by_number.items() if n > 1)))
+    for n in sorted(curves_by_number):
+        print("Curves with exactly {} primitive coincidence(s): {}".format(n, curves_by_number[n]))
+    print("Primitive coincidences: {}".format(sum(primitive_by_prime.values())))
+    for p in sorted(primitive_by_prime):
+        print("Primitive {}-coincidences: {}".format(p, primitive_by_prime[p]))
 
 
 if __name__ == "__main__":

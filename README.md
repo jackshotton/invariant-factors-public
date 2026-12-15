@@ -11,7 +11,8 @@ Authors: Alexander Milner and Jack Shotton
 The second author used GPT-5.4 in OpenAI Codex to generate initial versions of `verifications.py`,
 `table4_level8_kernel_check.sage`, `x27h_factorisation.sage` (and this README),
 for refactoring, and for performance improvements. Claude Opus 5.5 was used to update
-the scripts to run under Sage 10.9 and to write `examples.sage`.
+the scripts to run under Sage 10.9, and to write `examples.sage` and the counts in
+`verifications.py`.
 
 ## Overview
 
@@ -25,6 +26,8 @@ the scripts to run under Sage 10.9 and to write `examples.sage`.
   claims:
   1. If $C_{E,j} = 0$, then there is some coincidence prime.
   2. If $C_{E,j} = 0$, then every coincidence prime is $2$ or $3$.
+
+  It also counts the curves with a coincidence, and the primitive coincidences.
 
 - `table4_level8_kernel_check.sage`
   Verifies, for the relevant level-8 Rouse--Zureick-Brown families from Table 4
