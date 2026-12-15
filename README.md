@@ -8,9 +8,10 @@ Paper: `[arXiv link to be added]`
 
 Authors: Alexander Milner and Jack Shotton 
 
-The second author used GPT-5.4 in OpenAI Codex to generate initial versions of `verification.py`, 
+The second author used GPT-5.4 in OpenAI Codex to generate initial versions of `verifications.py`,
 `table4_level8_kernel_check.sage`, `x27h_factorisation.sage` (and this README),
-for refactoring, and for performance improvements.
+for refactoring, and for performance improvements. Claude Opus 5.5 was used to update
+the scripts to run under Sage 10.9.
 
 ## Overview
 
@@ -37,8 +38,8 @@ for refactoring, and for performance improvements.
 
 ## Data
 
-The code expects external data files in `code/data/`. These are not intended to
-be committed to a public repository.
+The commands below assume that external data files are in `data/`. These are not
+intended to be committed to a public repository.
 
 In particular:
 
@@ -50,9 +51,19 @@ In particular:
 
 ## Typical Usage
 
+Run these from the folder containing the scripts:
+
 ```bash
-sage -python process_curvedata.py data/<lmfdb-export>.csv > processed_data/curve_coincidences.txt
-sage -python verifications.py processed_data/curve_coincidences.txt
-sage table4_level8_kernel_check.sage
+mkdir -p processed_data
+python process_curvedata.py data/<lmfdb-export>.csv > processed_data/curve_coincidences.txt
+python verifications.py processed_data/curve_coincidences.txt
+sage table4_level8_kernel_check.sage data/gl2finedata
 sage x27h_factorisation.sage
 ```
+
+Here `python` must be the Python of a Sage installation, for example that of an
+activated conda environment containing Sage. With some installations of Sage
+this is instead run as `sage -python` or `sage --python`; these options are not
+available in the conda-forge version of Sage 10.9.
+
+The scripts were tested with SageMath 10.9.

@@ -42,7 +42,14 @@ f_K = R_K(f)
 factorisation_K = f_K.factor()
 roots = [-(factor.subs(y=0)) / factor.monomial_coefficient(y) for factor, _ in factorisation_K]
 
-root1, root2, root3 = roots
+# The order in which Sage returns the factors depends on the version, so we fix
+# the labelling of the roots: root1 is the root defined over Q(t), and root2 is
+# the one of the two conjugate roots with root1 - root2 = 9*(1 - 2*t*i)^2.
+root1 = R_K(-linear_factor.subs(y=0) / linear_factor.monomial_coefficient(R.gen(1)))
+assert root1 in roots
+root2, root3 = [root for root in roots if root != root1]
+if root1 - root2 != 9 * (1 - 2*t*i)^2:
+    root2, root3 = root3, root2
 
 print("Factorization over Q(i)(t):")
 print(factorisation_K)

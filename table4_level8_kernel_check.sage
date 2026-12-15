@@ -4,28 +4,33 @@ Gonzalez-Jimenez--Lozano-Robledo (excluding the X58* level-4 families), whether
 
     ker(im(rho_{E,8}) -> GL_2(Z/4Z)) <= SL_2(Z/8Z).
 
+Usage:
+    sage table4_level8_kernel_check.sage [GL2FINEDATA]
+
 This script does not scrape webpages. Instead it reads the published Rouse--
-Zureick-Brown data file gl2finedata from code/data/ and extracts the
-relevant matrix generators directly from that file. We recover the maximal
-groups X183, X187, X189 by adjoining -I to any corresponding subgroup
-X183[a-z], X187[a-z], X189[a-z].
+Zureick-Brown data file gl2finedata and extracts the relevant matrix
+generators directly from that file. The path to the data file may be given as
+an argument; the default is data/gl2finedata, relative to the current
+directory. We recover the maximal groups X183, X187, X189 by adjoining -I to
+any corresponding subgroup X183[a-z], X187[a-z], X189[a-z].
 
 The compressed source is:
     https://users.wfu.edu/rouseja/2adic/gl2finedata.gz
 """
 
 import re
+import sys
 from pathlib import Path
 
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
-FINE_DATA_FILE = DATA_DIR / "gl2finedata"
+# We do not locate the data relative to __file__, as recent versions of Sage do
+# not set this to the location of the script.
+FINE_DATA_FILE = Path(sys.argv[1] if len(sys.argv) > 1 else "data/gl2finedata").resolve()
 
 if not FINE_DATA_FILE.exists():
     raise FileNotFoundError(
-        "Missing data file in {}. Decompress gl2finedata.gz into code/data/.".format(
-            DATA_DIR
-        )
+        "Missing data file {}. Download and decompress gl2finedata.gz, and either "
+        "put it in data/ or give its path as an argument.".format(FINE_DATA_FILE)
     )
 
 # gl2finedata entries look like

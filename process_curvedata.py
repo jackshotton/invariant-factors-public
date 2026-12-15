@@ -1,9 +1,9 @@
-#!/usr/bin/env sage -python
+#!/usr/bin/env python
 """Process LMFDB elliptic-curve CSV files into coincidence dictionaries.
 
-Usage:
-    sage -python process_curvedata.py [--output OUTPUT] CSV [CSV ...]
-    sage -python process_curvedata.py CSV [CSV ...] > curve_coincidences.txt
+Usage (with the Python of a Sage installation; see README.md):
+    python process_curvedata.py [--output OUTPUT] CSV [CSV ...]
+    python process_curvedata.py CSV [CSV ...] > curve_coincidences.txt
 
 Input:
     One or more CSV files downloaded from the LMFDB elliptic-curve data.

@@ -1,8 +1,8 @@
-#!/usr/bin/env sage -python
+#!/usr/bin/env python
 """Check two coincidence claims against processed curve data.
 
 Usage:
-    sage -python verifications.py INPUT
+    python verifications.py INPUT
 
 The processed data file is expected to contain one Python-literal dictionary per
 line, as written by process_curvedata.py.
