@@ -1,6 +1,7 @@
 """
 Verify the factorisation of the universal cubic in the Weierstrass model of the universal
 elliptic curve for the modular curve X27h, as given in Gonzalez-Jimenez--Lozano-Robledo Section 6.3.
+Also verify its discriminant, and find the nonzero rational t giving curves with CM.
 """
 
 R.<t, y> = PolynomialRing(QQ)
@@ -75,3 +76,22 @@ print("Verified identities:")
 print("root1 - root2 = 9*(1 - 2*t*i)^2")
 print("root1 - root3 = 9*(1 + 2*t*i)^2")
 print("root2 - root3 = 72*t*i")
+print()
+
+# The discriminant of E_t, and the nonzero rational t for which E_t has complex multiplication
+S.<t> = PolynomialRing(QQ)
+A = -432*t^4 + 1512*t^2 - 27
+B = 3456*t^6 + 28512*t^4 - 7128*t^2 - 54
+
+assert -16*(4*A^3 + 27*B^2) == -2^10 * 3^12 * t^2 * (1 + 4*t^2)^4
+
+cm_j_invariants = [j for D, f, j in cm_j_invariants_and_orders(QQ)]
+assert len(cm_j_invariants) == 13
+
+# For nonzero rational t, j(E_t) = c if and only if 1728*4*A^3 = c*(4*A^3 + 27*B^2)
+cm_t = {r for c in cm_j_invariants
+        for r in (1728*4*A^3 - c*(4*A^3 + 27*B^2)).roots(multiplicities=False) if r != 0}
+assert cm_t == {1/2, -1/2}
+
+print("The discriminant of E_t is -2^10 * 3^12 * t^2 * (1 + 4*t^2)^4")
+print("The nonzero rational t for which E_t has CM:", sorted(cm_t))

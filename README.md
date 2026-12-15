@@ -11,8 +11,8 @@ Authors: Alexander Milner and Jack Shotton
 The second author used GPT-5.4 in OpenAI Codex to generate initial versions of `verifications.py`,
 `table4_level8_kernel_check.sage`, `x27h_factorisation.sage` (and this README),
 for refactoring, and for performance improvements. Claude Opus 5.5 was used to update
-the scripts to run under Sage 10.9, and to write `examples.sage` and the counts in
-`verifications.py`.
+the scripts to run under Sage 10.9, and to write `examples.sage`, the counts in
+`verifications.py`, and the discriminant and CM checks in `x27h_factorisation.sage`.
 
 ## Overview
 
@@ -37,7 +37,8 @@ the scripts to run under Sage 10.9, and to write `examples.sage` and the counts 
 
 - `x27h_factorisation.sage`
   Verifies the factorisation of the universal cubic attached to `X27h`, first
-  over $\mathbb{Q}(t)$ and then over $\mathbb{Q}(i)(t)$.
+  over $\mathbb{Q}(t)$ and then over $\mathbb{Q}(i)(t)$. Also verifies the
+  discriminant of the family, and finds the $t$ giving curves with CM.
 
 - `examples.sage`
   Verifies the examples in Section 4.2.
